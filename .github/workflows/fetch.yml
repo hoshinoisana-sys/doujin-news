@@ -18,7 +18,18 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+
+      - name: Check files
+        run: |
+          echo "=== Current directory ==="
+          pwd
+          echo "=== File list ==="
+          ls -la
+          echo "=== Git tracked files ==="
+          git ls-files
+          echo "=== Python files ==="
+          find . -name "*.py"
 
       - name: Fetch RSS
         run: python3 fetch_news.py
